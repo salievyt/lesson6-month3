@@ -1,6 +1,5 @@
 import 'package:drift/drift.dart';
 import 'package:less6_month3/data/local/app_database.dart';
-import 'package:less6_month3/data/local/todo_model.dart';
 
 class TodoLocalDatasource {
   final AppDatabase database;
@@ -27,5 +26,19 @@ class TodoLocalDatasource {
             description: Value(description),
           ),
         );
+  }
+
+  Future deleteTodo(int id) async {
+    await (database.delete(
+      database.todoModel,
+    )..where((todo) => todo.id.equals(id))).go();
+  }
+
+  Future editTodo(String title, String description, int id) async {
+    await (database.update(
+      database.todoModel,
+    )..where((todo) => todo.id.equals(id))).write(
+      TodoModelCompanion(title: Value(title), description: Value(description)),
+    );
   }
 }

@@ -3,10 +3,10 @@ import 'package:less6_month3/cubit/todo_state.dart';
 import 'package:less6_month3/data/local/app_database.dart';
 import 'package:less6_month3/data/source/todo_local_datasource.dart';
 
-class TodoCubit extends Cubit {
+class TodoCubit extends Cubit<TodoState> {
   TodoCubit() : super(TodoLoadingState()) {
     appDatabase = AppDatabase();
-    appDatabase = TodoLocalDatasource(appDatabase) as AppDatabase;
+    datasource = TodoLocalDatasource(appDatabase);
   }
 
   late AppDatabase appDatabase = AppDatabase();
@@ -23,4 +23,20 @@ class TodoCubit extends Cubit {
     await datasource.addTodo(title, description);
     getAll();
   }
+
+  void delete(int id)async{
+    emit(TodoLoadingState());
+    await datasource.deleteTodo(id);
+    getAll();
+  }
+
+  void edit(String title, String description, int id) async {
+    emit(TodoLoadingState());
+    await datasource.editTodo(title, description, id);
+    getAll();
+  }
 }
+
+                         
+
+
